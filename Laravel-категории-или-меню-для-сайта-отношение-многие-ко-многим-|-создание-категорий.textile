@@ -1,1 +1,26 @@
-for test
+Создание вложенных категорий с использованием подключаемых шаблонов
+
+app/Http/Controllers/CategoryController.php
+
+public function index()
+{
+    return view('category.index', [
+        'categories' => Category::get()
+    ]);
+}
+
+public function create()
+{
+    return view('category.create', [
+        'category' => [],
+        'categories' => Category::with('children')->where('parent_id', 0)->get(),
+        'delimiter' => ''
+    ]);
+}
+
+public function store(Request $request)
+{
+    Category::create($request->all());
+
+    return redirect()->route('category.index');
+}
